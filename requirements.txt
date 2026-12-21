@@ -8,3 +8,6 @@ datasets
 psutil
 pandas
 matplotlib
+
+# Capability evaluation. Extras: hf = Hugging Face models, ifeval = IFEval scoring.
+lm-eval[hf,ifeval]==0.4.13
