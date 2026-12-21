@@ -17,6 +17,3 @@ checkpoints/
 *.ckpt
 *.gguf
 *.onnx
-
-# Local Claude Code instructions
-CLAUDE.md
