@@ -96,7 +96,8 @@ try {
             "--batch_size", "1",
             "--device", "cpu",
             "--seed", $Seed,
-            "--output_path", $outDir
+            "--output_path", $outDir,
+            "--log_samples"   # keep every prompt and answer for per-question comparison
         )
         if ($c.Chat) { $lmArgs += "--apply_chat_template" }
 
