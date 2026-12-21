@@ -34,12 +34,13 @@ $MmluSubjects = @(
 # Low/High: rough minutes for 200 questions, excluding startup. Based on this laptop's
 # fp32 speeds (~490 prompt tokens/s, ~16.5 decode tokens/s, ~6 short scoring requests/s)
 # and GUESSED prompt/answer lengths. ifeval's high end assumes every answer hits the
-# 1280-token cap.
+# 1280-token cap. gsm8k is based on a measured 48 min run at the 256-token default.
+# GenKwargs: gsm8k needs 512 tokens; at the default 256, 48 of 200 answers were cut off.
 $Config = [ordered]@{
     arc_challenge = @{ LmTasks = "arc_challenge"; Shots = 0; Chat = $false; Low = 2;  High = 4 }
     hellaswag     = @{ LmTasks = "hellaswag";     Shots = 0; Chat = $false; Low = 2;  High = 5 }
     mmlu          = @{ LmTasks = $MmluSubjects;   Shots = 5; Chat = $false; Low = 10; High = 32 }
-    gsm8k         = @{ LmTasks = "gsm8k";         Shots = 5; Chat = $true;  Low = 28; High = 60 }
+    gsm8k         = @{ LmTasks = "gsm8k";         Shots = 5; Chat = $true;  Low = 45; High = 62; GenKwargs = "max_gen_toks=512" }
     ifeval        = @{ LmTasks = "ifeval";        Shots = 0; Chat = $true;  Low = 40; High = 260 }
 }
 $StartupLow = 1; $StartupHigh = 4   # minutes per task for imports, model load, dataset download
@@ -100,6 +101,7 @@ try {
             "--log_samples"   # keep every prompt and answer for per-question comparison
         )
         if ($c.Chat) { $lmArgs += "--apply_chat_template" }
+        if ($c.GenKwargs) { $lmArgs += @("--gen_kwargs", $c.GenKwargs) }
 
         $start = Get-Date
         Write-Host "`n=== $t (started $($start.ToString('HH:mm:ss'))) ===" -ForegroundColor Cyan
