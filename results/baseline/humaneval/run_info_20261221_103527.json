@@ -1,0 +1,39 @@
+{
+  "task": "humaneval",
+  "git_commit": "4ce3659b80fac52e0c8af29fea5a2843f90153e8",
+  "seed": 0,
+  "started": "2026-12-21T10:35:27+00:00",
+  "wall_minutes": 5.28,
+  "platform": "Google Colab",
+  "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.2",
+    "datasets": "5.2.0",
+    "lm_eval": "0.4.13",
+    "evaluate": "0.4.6",
+    "numpy": "2.4.6"
+  },
+  "lm_eval_args": [
+    "run",
+    "--model",
+    "hf",
+    "--model_args",
+    "pretrained=Qwen/Qwen2.5-0.5B-Instruct,revision=7ae557604adf67be50417f59c2c2f167def9a775,dtype=float32",
+    "--tasks",
+    "humaneval",
+    "--num_fewshot",
+    "0",
+    "--batch_size",
+    "1",
+    "--device",
+    "cuda:0",
+    "--seed",
+    "0",
+    "--output_path",
+    "results/baseline/humaneval",
+    "--log_samples",
+    "--confirm_run_unsafe_code"
+  ]
+}
