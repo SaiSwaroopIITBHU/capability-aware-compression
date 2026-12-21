@@ -1,0 +1,33 @@
+{
+    "task":  "gsm8k",
+    "git_commit":  "faecc0db42c3e35d73ac9c1cb8833c6a6a0a13dd",
+    "threads":  6,
+    "seed":  0,
+    "started":  "2026-12-21T14:01:07",
+    "wall_minutes":  52.6,
+    "lm_eval_args":  [
+                         "run",
+                         "--model",
+                         "hf",
+                         "--model_args",
+                         "pretrained=Qwen/Qwen2.5-0.5B-Instruct,revision=7ae557604adf67be50417f59c2c2f167def9a775,dtype=float32",
+                         "--tasks",
+                         "gsm8k",
+                         "--num_fewshot",
+                         "5",
+                         "--limit",
+                         "200",
+                         "--batch_size",
+                         "1",
+                         "--device",
+                         "cpu",
+                         "--seed",
+                         "0",
+                         "--output_path",
+                         "results\\baseline\\gsm8k",
+                         "--log_samples",
+                         "--apply_chat_template",
+                         "--gen_kwargs",
+                         "max_gen_toks=512"
+                     ]
+}
