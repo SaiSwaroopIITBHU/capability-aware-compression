@@ -1,0 +1,29 @@
+{
+    "task":  "arc_challenge",
+    "git_commit":  "13088ad95b5a78e76fd5d0efbc7bb950584d3a1a",
+    "threads":  6,
+    "seed":  0,
+    "started":  "2026-12-21T10:57:08",
+    "wall_minutes":  3.11,
+    "lm_eval_args":  [
+                         "run",
+                         "--model",
+                         "hf",
+                         "--model_args",
+                         "pretrained=Qwen/Qwen2.5-0.5B-Instruct,revision=7ae557604adf67be50417f59c2c2f167def9a775,dtype=float32",
+                         "--tasks",
+                         "arc_challenge",
+                         "--num_fewshot",
+                         "0",
+                         "--limit",
+                         "200",
+                         "--batch_size",
+                         "1",
+                         "--device",
+                         "cpu",
+                         "--seed",
+                         "0",
+                         "--output_path",
+                         "results\\baseline\\arc_challenge"
+                     ]
+}
