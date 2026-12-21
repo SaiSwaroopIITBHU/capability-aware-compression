@@ -1,0 +1,92 @@
+{
+  "name": "measure_Qwen--Qwen2.5-0.5B-Instruct_fp32",
+  "timestamp": "2026-12-12T13:03:04",
+  "git_commit": null,
+  "git_dirty": true,
+  "system": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.10.6",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "physical_cores": 10,
+    "logical_threads": 16,
+    "total_ram_mb": 16052.0,
+    "torch_version": "2.14.1+cpu",
+    "torch_num_threads": 6,
+    "cuda_available": false
+  },
+  "results": {
+    "args": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "dtype": "fp32",
+      "threads": 6,
+      "prompt_tokens": 256,
+      "new_tokens": 128,
+      "runs": 5,
+      "seed": 0
+    },
+    "torch_threads_used": 6,
+    "disk": {
+      "snapshot_mb": 953.3,
+      "weights_mb": 942.32
+    },
+    "load_s": 1.5104,
+    "load_memory": {
+      "baseline_mb": 380.98,
+      "peak_mb": 2288.88,
+      "delta_mb": 1907.89
+    },
+    "num_parameters": 494032768,
+    "generation_memory": {
+      "baseline_mb": 2280.37,
+      "peak_mb": 2318.97,
+      "delta_mb": 38.6
+    },
+    "prompt_tokens_actual": 256,
+    "timing": {
+      "ttft_s": {
+        "mean": 0.5221047999999427,
+        "std": 0.020553016108555967,
+        "values": [
+          0.55031020000024,
+          0.5077908000002935,
+          0.49715089999972406,
+          0.5292767999999342,
+          0.5259952999995221
+        ]
+      },
+      "total_s": {
+        "mean": 8.223255679999784,
+        "std": 0.05011806993577461,
+        "values": [
+          8.22756759999993,
+          8.153163699999823,
+          8.204490899999655,
+          8.241137799999706,
+          8.289918399999806
+        ]
+      },
+      "decode_s_per_token": {
+        "mean": 0.060638983307085365,
+        "std": 0.0003471593831359832,
+        "values": [
+          0.06045084566928889,
+          0.06019978661416952,
+          0.06068771653543253,
+          0.060723314960628126,
+          0.061133252755907745
+        ]
+      },
+      "decode_tokens_per_s": {
+        "mean": 16.491473646223046,
+        "std": 0.0943209081974266,
+        "values": [
+          16.54236576723416,
+          16.611354561921736,
+          16.477799085028185,
+          16.468139143068548,
+          16.357709673862608
+        ]
+      }
+    }
+  }
+}
