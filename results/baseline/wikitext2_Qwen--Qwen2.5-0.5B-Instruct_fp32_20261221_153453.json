@@ -1,0 +1,59 @@
+{
+  "name": "wikitext2_Qwen--Qwen2.5-0.5B-Instruct_fp32",
+  "timestamp": "2026-12-21T15:34:53",
+  "git_commit": "7a5708ce80b44e0659be31113883cbd57cafe29f",
+  "git_dirty": false,
+  "system": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.10.6",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "physical_cores": 10,
+    "logical_threads": 16,
+    "total_ram_mb": 16052.0,
+    "torch_version": "2.14.1+cpu",
+    "torch_num_threads": 6,
+    "cuda_available": false
+  },
+  "results": {
+    "task": "wikitext2_perplexity",
+    "args": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "dtype": "fp32",
+      "threads": 6,
+      "max_len": 1024,
+      "stride": 512,
+      "seed": 0,
+      "limit_tokens": null
+    },
+    "seed": 0,
+    "torch_threads_used": 6,
+    "model_commit": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "dataset": {
+      "path": "Salesforce/wikitext",
+      "config": "wikitext-2-raw-v1",
+      "split": "test",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3"
+    },
+    "library_versions": {
+      "torch": "2.14.1+cpu",
+      "transformers": "5.20.2",
+      "tokenizers": "0.23.3",
+      "datasets": "5.2.0",
+      "numpy": "2.2.6"
+    },
+    "memory": {
+      "baseline_mb": 511.42,
+      "peak_mb": 3634.49,
+      "delta_mb": 3123.07
+    },
+    "metrics": {
+      "perplexity": 13.653327586218069,
+      "mean_nll_nats": 2.6139832711317603,
+      "tokens_total": 299078,
+      "tokens_scored": 299077,
+      "windows": 584,
+      "eval_s": 1887.91
+    }
+  }
+}
